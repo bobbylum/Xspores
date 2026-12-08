@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0a0d11" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Xpores" />
+  <title>Xpores</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<main>
+  <header>
+    <h1>Xpores</h1>
+    <nav class="tabs" id="tabs">
+      <button data-page="forecast" class="on">Forecast</button>
+      <button data-page="camp">Camp spot</button>
+      <button data-page="logbook">Logbook</button>
+    </nav>
+  </header>
+
+  <!-- ============================== FORECAST ============================== -->
+  <div class="page" id="page-forecast">
+    <section class="card status" id="status" data-s="waiting">
+      <div class="status-word" id="status-word">STARTING</div>
+      <div class="status-sure" id="status-sure"></div>
+    </section>
+
+    <section class="now">
+      <div class="card clock">
+        <svg id="dial" viewBox="0 0 100 100" aria-label="Time of day">
+          <circle cx="50" cy="50" r="42" fill="#101318" />
+          <path id="arc-day" fill="none" stroke-width="7" />
+          <path id="arc-night" fill="none" stroke-width="7" />
+          <line id="hand" x1="50" y1="50" x2="50" y2="20" stroke-width="3.5" stroke-linecap="round" />
+          <circle id="hand-dot" cx="50" cy="8" r="6" stroke="#101318" stroke-width="2" />
+          <circle id="hub" cx="50" cy="50" r="3.5" />
+        </svg>
+        <div><div class="phase" id="phase">–</div><div class="sub" id="phase-sub"></div></div>
+      </div>
+      <div class="card reading"><b id="temp-now">–</b><span>temperature now</span></div>
+      <div class="card reading"><b id="hum-now">–</b><span>humidity now</span></div>
+    </section>
+
+    <section class="card chart-card">
+      <h2>Spore storm forecast</h2>
+      <div class="summary" id="storm-summary"></div>
+      <div class="compare" id="storm-compare"></div>
+      <svg class="chart" id="chart-storm" style="height:260px"></svg>
+      <div class="legend">
+        <span><i class="key" style="border-color:var(--storm)"></i>Measured storm chance</span>
+        <span><i class="key fc" style="border-color:var(--storm)"></i>Forecast</span>
+        <span><i class="key nb"></i>Night</span>
+      </div>
+    </section>
+
+    <section class="card chart-card">
+      <h3>Temperature</h3>
+      <div class="compare" id="temp-compare"></div>
+      <svg class="chart" id="chart-temp" style="height:160px"></svg>
+      <div class="legend">
+        <span><i class="key" style="border-color:var(--temp)"></i>Measured</span>
+        <span><i class="key fc" style="border-color:var(--temp)"></i>Forecast</span>
+      </div>
+    </section>
+
+    <button class="quiet" id="restart" type="button">Restart the day at midnight</button>
+  </div>
+
+  <!-- ============================== CAMP SPOT ============================== -->
+  <div class="page" id="page-camp" hidden>
+    <section class="card campcheck" id="camp-start">
+      <svg class="ring" viewBox="0 0 120 120">
+        <circle cx="60" cy="60" r="52" class="ring-bg" />
+        <circle cx="60" cy="60" r="52" class="ring-fg" id="ring-fg" />
+      </svg>
+      <div class="camp-msg">
+        <h2 id="camp-title">Is this a good camp spot?</h2>
+        <p class="sub" id="camp-sub">Hold Xpores up in the open air, then check.</p>
+        <button class="bigcheck" id="checkbtn">Check this spot</button>
+      </div>
+    </section>
+
+    <section class="card status verdict" id="verdict" data-s="clear" hidden>
+      <div>
+        <div class="status-word" id="v-word">GOOD SPOT</div>
+        <div class="v-stay">Safe to stay for about</div>
+        <div class="v-days" id="v-days">–</div>
+      </div>
+      <button class="pill" id="again">Check again</button>
+    </section>
+
+    <section class="card logcard" id="v-why" hidden>
+      <h3>How spore-friendly is this spot?</h3>
+      <div class="scale">
+        <div class="zones"><i class="z0"></i><i class="z1"></i><i class="z2"></i><i class="z3"></i></div>
+        <div class="marker" id="v-marker"></div>
+      </div>
+      <div class="zone-labels"><span>Clean</span><span>Low</span><span>High</span><span>Toxic</span></div>
+      <p class="why-line" id="v-line"></p>
+      <div class="tiles three">
+        <div><b id="v-temp">–</b><span>temperature</span></div>
+        <div><b id="v-hum">–</b><span>humidity</span></div>
+        <div><b id="v-spores">–</b><span>spores</span></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ============================== LOGBOOK ============================== -->
+  <div class="page" id="page-logbook" hidden>
+    <section class="card logcard">
+      <div class="log-top">
+        <div>
+          <h2>Weather logbook</h2>
+          <p class="sub" id="log-state">Not recording</p>
+        </div>
+        <button class="bigrec" id="bigrec"><i></i><span id="bigrec-label">Start recording</span></button>
+      </div>
+      <div class="tiles four live" id="live">
+        <div><b id="lv-time">0:00</b><span>recording</span></div>
+        <div><b id="lv-temp">–</b><span>temperature</span></div>
+        <div><b id="lv-hum">–</b><span>humidity</span></div>
+        <div><b id="lv-count">0</b><span>readings saved</span></div>
+      </div>
+      <button class="markstorm" id="markstorm" disabled>Mark spore storm</button>
+      <p class="sub small">Tap when a spore storm is really happening, and again when it is over. This is how Xpores learns what a storm looks like.</p>
+    </section>
+
+    <section class="card logcard">
+      <h3>Everything recorded so far</h3>
+      <div class="tiles four">
+        <div><b id="tot-time">–</b><span>of weather</span></div>
+        <div><b id="tot-days">–</b><span>planet days</span></div>
+        <div><b id="tot-storms">–</b><span>spore storms marked</span></div>
+        <div><b id="tot-size">–</b><span>on Xpores</span></div>
+      </div>
+    </section>
+
+    <a class="dl" href="/logbook/download">↓ Download</a>
+  </div>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

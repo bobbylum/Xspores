@@ -1,0 +1,6 @@
+name: Xpores
+description: "Spore storm forecaster for a toxic planet: live storm alert, camp spot check and weather logbook"
+ports: []
+bricks:
+- arduino:web_ui: {}
+icon: 🧫
